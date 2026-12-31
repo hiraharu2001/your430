@@ -1,0 +1,25 @@
+{
+  "name": "your430",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler dev -c dist/server/wrangler.json --persist-to .wrangler/state",
+    "db:migrate": "wrangler d1 migrations apply your430 --local -c dist/server/wrangler.json --persist-to .wrangler/state",
+    "check": "astro check",
+    "test": "node --test 'test/*.test.js'"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.11",
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cf-wasm/resvg": "0.4.0",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

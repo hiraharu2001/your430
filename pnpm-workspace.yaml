@@ -1,0 +1,6 @@
+allowBuilds:
+  esbuild: true
+  workerd: true
+# ja: miniflare が ws の版を固定しているため、脆弱性を直した版に上書きする。miniflare が 8.23.4 以上を使うようになったら消す。
+overrides:
+  ws@8: ^8.23.4

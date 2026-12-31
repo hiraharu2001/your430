@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "your430",
+  "compatibility_date": "2026-09-26",
+  // ja: Cloudflare で管理している hiraharu.dev のサブドメインで公開する。DNS レコードと証明書は wrangler が作る。
+  "routes": [{ "pattern": "your430.hiraharu.dev", "custom_domain": true }],
+  // ja: workers.dev では WAF のレート制限ルールが効かないため、入口をカスタムドメインに限る。
+  "workers_dev": false,
+  "preview_urls": false,
+  // ja: 「みんなの箱」に載せた箱を置く。表の定義は migrations/ にある。
+  "d1_databases": [{ "binding": "DB", "database_name": "your430", "database_id": "5c876816-62e1-44e3-8458-b550cded648b", "migrations_dir": "migrations" }]
+}

@@ -1,0 +1,59 @@
+---
+import '../styles/app.css';
+import { crateQuery } from '../lib/crate.js';
+import { listBoxes } from '../lib/boxes.js';
+
+export const prerender = false;
+
+const boxes = await listBoxes();
+const title = 'みんなの箱 — your430';
+const description = 'みんながおひろめした、9曲 × 30秒のレコード箱。気になった箱を開いて、掘ってみる。';
+const image = new URL('/og.png', Astro.url).href;
+---
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9e3d4">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="your430">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={Astro.url.href}>
+<meta property="og:image" content={image}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="atmosphere" aria-hidden="true"></div>
+<div class="page">
+<header class="topbar"><a class="brand" href="/" aria-label="your430 トップへ"><span class="brand-disc" aria-hidden="true"></span>your430</a><span class="shop-caption">A RECORD SHOP,<br>EVERYONE WIDE.</span><div class="header-actions"><a class="text-action" href="/#create">自分の箱をつくる<span>↗</span></a></div></header>
+<main>
+<div class="overline"><span>EVERYONE'S CRATES</span><span>NEWEST FIRST.</span></div>
+<div class="create-heading"><div><div class="small-red">SOMEONE ELSE'S FAVORITES ARE THE BEST DIGS.</div><h1>みんなの、<br><em>レコード箱。</em></h1><p>気になる箱を開いて、掘ってみる。<br>載せたい人は、おひろめのときに選べます。</p></div><div class="count-ticket"><strong id="board-count">{String(boxes.length).padStart(2, '0')}</strong><small>CRATES ON THE FLOOR</small></div></div>
+{boxes.length ? (
+<ul class="board" id="board">
+{boxes.map(box => (
+<li class="board-crate" data-box={box.id} data-ids={box.ids.join(',')}>
+<a href={`/?${crateQuery(box)}`} aria-label={`${box.owner} の 430 を開く`}><span class="board-covers">{box.ids.map(() => <span class="artwork"></span>)}</span><span class="board-name">{box.owner} の 430</span></a>
+<button class="board-report" data-report={box.id}>通報する</button>
+</li>
+))}
+</ul>
+) : (
+<p class="board-empty">まだ、だれも載せていません。<br><a href="/#create">最初の箱を、どうぞ。</a></p>
+)}
+<div class="board-credit"><span>JACKETS PROVIDED COURTESY OF ITUNES.</span><a class="apple-badge" href="https://music.apple.com/jp/" target="_blank" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/listen-on-apple-music/badge/ja-jp" alt="Apple Music で聴く" width="112" height="32"></a></div>
+</main>
+<footer class="footer"><span class="footer-phrase">Good records. Better company.</span><div class="footer-brand"><div class="barcode" aria-hidden="true"></div>YOUR430 / HANDPICKED WITH LOVE.<br>PREVIEWS PROVIDED<br>COURTESY OF ITUNES.</div></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../scripts/boxes.js"></script>
+</body>
+</html>

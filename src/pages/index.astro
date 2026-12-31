@@ -1,0 +1,68 @@
+---
+import '../styles/app.css';
+import { SAMPLE, crateFromParams, crateLabel } from '../lib/crate.js';
+
+export const prerender = false;
+
+const crate = crateFromParams(Astro.url.searchParams);
+const owner = (crate ?? SAMPLE).owner;
+const title = `${owner} の 430 — your430`;
+const description = '好きな9曲 × 30秒 = 4分30秒。棚をめくって、気になった一枚を引き抜いて聴く。';
+// ja: OGP 画像は全員共通の静的ファイル。タイトルだけを箱ごとに変える。
+const image = new URL('/og.png', Astro.url).href;
+---
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9e3d4">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="your430">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={Astro.url.href}>
+<meta property="og:image" content={image}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="intro">
+<div class="atmosphere" aria-hidden="true"></div>
+<div class="page">
+<header class="topbar"><button class="brand" id="home" aria-label="your430 シェア画面へ"><span class="brand-disc" aria-hidden="true"></span>your430</button><span class="shop-caption">A RECORD SHOP,<br>ONE PERSON WIDE.</span><div class="header-actions"><span class="open-sign">ALWAYS OPEN</span><a class="text-action" href="/boxes">みんなの箱<span>→</span></a><button class="text-action" id="create-open">自分の箱をつくる<span>↗</span></button><button class="text-action" id="back-share" hidden>棚にもどる<span>↙</span></button></div></header>
+<main>
+<section id="share-view" aria-label="レコード箱のシェア画面">
+<div class="overline"><span>PERSONAL CRATE / NO. 001</span><span>NINE RECORDS. ONE YOU.</span></div>
+<div class="hero">
+<div class="hero-copy"><div class="small-red">PULL A RECORD. MEET A PERSON.</div><h1 class="dig-title">dig.</h1><h2>この9枚が、<br><span class="phrase">だいたい、</span><span class="phrase">わたし。</span></h2><p>棚をめくる。気になった一枚を、引き抜く。<br>知らなかった「あの人」が、聴こえてくる。</p><div class="owner-line"><span class="owner-avatar" id="owner-avatar" aria-hidden="true">{Array.from(owner)[0]}</span><div><h3 id="owner-title">{owner} の 430</h3><small>HANDPICKED, NOT SHUFFLED.</small></div></div><div class="hero-ticket"><span class="ticket-time">4:30</span><span class="ticket-description">9 RECORDS<br>30 SECONDS EACH</span></div></div>
+<div class="crate-area">
+<div class="crate-stage" id="crate-stage" role="group" aria-label="左右にめくり、上に引き抜くレコード棚"><div class="stage-shadow" aria-hidden="true"></div><div class="crate-scene" id="crate-scene"><div class="crate-back" aria-hidden="true"></div><div class="crate-floor" aria-hidden="true"></div><div id="sleeves"></div><div class="crate-side" aria-hidden="true"></div><div class="crate-front" aria-hidden="true"><div class="crate-name"><span id="crate-name">{crateLabel(owner)}</span><small>GOOD RECORDS. BETTER COMPANY.</small></div><div class="crate-sticker"><strong>09</strong><span>HAND PICKED</span></div></div></div><div class="hand-note" aria-hidden="true">go on,<br>dig a little.<span>↙</span></div></div>
+<div class="dig-guide"><span><i>↔</i> 横にめくる</span><span class="divider"></span><span><i>↑</i> 上に引き抜いて、30秒</span></div>
+<div class="crate-controls"><button class="round-control" id="previous-record" aria-label="前のレコードをめくる">←</button><div class="pick-info"><strong id="pick-title"></strong><span><em id="pick-number">01 / 09</em><span id="pick-artist" style="display:inline"></span></span></div><button class="round-control" id="next-record" aria-label="次のレコードをめくる">→</button></div><button class="pull-button" id="pull-record">この一枚を、引き抜いて聴く<span>↑</span></button>
+</div>
+</div>
+<div class="listening-strip"><div class="play-summary"><button class="main-play" id="play-all" aria-label="9曲を通して再生">▶</button><div class="now-text"><div class="now-label" id="now-label">LET THE WHOLE CRATE PLAY</div><div class="now-title" id="now-title">4分30秒、この箱をぜんぶ聴く。</div><div class="now-caption" id="now-caption">9曲 × 30秒。ひとりぶんの音楽。</div><a class="apple-badge" id="now-link" target="_blank" rel="noopener" hidden><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/listen-on-apple-music/badge/ja-jp" alt="Apple Music で聴く" width="112" height="32"></a></div><span class="equalizer" aria-hidden="true"><i style="--h:9px;--delay:-.2s"></i><i style="--h:20px;--delay:-.5s"></i><i style="--h:14px;--delay:-.1s"></i><i style="--h:23px;--delay:-.4s"></i><i style="--h:10px;--delay:-.3s"></i></span></div><div><div class="progress-top"><span class="play-time"><span id="elapsed">0:00</span><small> / 4:30</small></span><span class="preview-remaining" id="remaining">09 RECORDS TO DISCOVER</span></div><div class="progress-segments" id="progress" role="progressbar" aria-label="全9曲の再生進行" aria-valuemin="0" aria-valuemax="270" aria-valuenow="0"></div></div></div>
+<section class="collection-section" aria-label="9枚のジャケット一覧"><div class="collection-intro"><div class="small-red">EVERY CRATE TELLS A STORY.</div><h2>NINE<br>GOOD <span>FINDS.</span></h2><p>よく聴いた夜も、<br>忘れられない帰り道も。<br>この棚に、少しずつ。</p><blockquote class="liner-note">「夜がもう少しだけ、<br>長くなってほしい。」<cite id="signature">{owner}</cite></blockquote><div class="collection-actions"><button id="edit-crate" hidden>この箱を編集する ↗</button><button id="copy-link">箱のリンクをコピー ↗</button><button id="unpublish" hidden>みんなの箱から下ろす ↘</button></div></div><div><div class="catalog-head"><span>THE CONTENTS / 箱の中身</span><span>33⅓ RPM · 09 × 30″</span></div><div class="record-grid" id="record-grid"></div><div class="catalog-bottom"><span>CURATED BY A PERSON, NOT AN ALGORITHM.</span><span>270 SECONDS</span></div></div></section>
+</section>
+<section id="create-view" hidden aria-label="レコード箱の作成画面">
+<div class="overline"><span>BUILD YOUR OWN CRATE</span><span>GOOD TASTE TAKES A LITTLE DIGGING.</span></div>
+<div class="create-heading"><div><div class="small-red">THE BEST RECORDS ARE THE ONES YOU LOVE.</div><h1>いい出会いを、<br><em>9枚まで。</em></h1><p>気になったら、まず30秒。<br>「好き」だったら、あなたの箱へ。</p></div><div class="count-ticket"><strong id="count-ticket">00</strong><small>OF 09 RECORDS</small></div></div>
+<div class="create-layout"><div><div class="step-header"><span>01 / YOUR CRATE</span><strong id="slot-count">00 / 09</strong></div><div class="draft-crate"><div class="draft-slots" id="draft-slots"></div><div class="draft-crate-foot"><b>YOUR GOOD FINDS</b><span id="draft-time">0:00 / 4:30</span></div></div><div class="draft-under"><p>枠を選んで、一枚ずつ。<br>この順番で、あなたを聴いてもらう。</p><button class="remove-track" id="remove-track" disabled>選んだ曲を外す</button></div></div>
+<div><div class="step-header"><span>02 / DIG & LISTEN</span><strong id="target-slot">FOR SLOT 01</strong></div><label class="search-wrap"><span class="search-icon" aria-hidden="true"></span><input type="search" id="track-search" placeholder="曲名、アーティストで探す" aria-label="曲名、アーティストで検索" autocomplete="off"></label><div class="search-count"><span>IN THE STACKS</span><span id="search-count">00 RECORDS</span></div><div class="search-results" id="search-results" aria-label="検索結果"></div>
+<div class="empty-audition" id="empty-audition"><b>Have a listen.</b>気になる一枚を選んで、<br>このカウンターで30秒。</div>
+<div id="audition-wrap" hidden><div class="audition" id="audition"><div class="audition-label"><span id="audition-status">AT THE LISTENING COUNTER</span><span>FIXED PREVIEW / 30″</span></div><div class="audition-body"><div class="audition-sleeve" id="audition-sleeve"></div><div><div class="audition-timer"><strong id="audition-remaining">30</strong><span>SECONDS<br>LEFT</span></div><div class="audition-title" id="audition-title"></div><div class="audition-artist" id="audition-artist"></div></div></div><div class="audition-progress" id="audition-progress" role="progressbar" aria-label="30秒試聴の進行" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><i id="audition-bar"></i></div><div class="audition-controls"><button class="audition-play" id="audition-play">▶ 30秒聴いてみる</button><span class="audition-fixed">Preview provided courtesy of iTunes.<br>試聴区間は Apple が用意した30秒で固定です。<br><a class="apple-badge" id="audition-link" target="_blank" rel="noopener"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/listen-on-apple-music/badge/ja-jp" alt="Apple Music で聴く" width="112" height="32"></a></span></div></div><button class="add-to-crate" id="add-to-crate"><span id="add-label">この一枚を、箱へ</span><span>＋</span></button></div>
+</div></div>
+<div class="finish-row"><div class="name-group"><label class="name-label"><input id="owner-name" maxlength="20" value="you" aria-label="箱をつくる人の名前"> の 430</label><label class="publish-label"><input type="checkbox" id="publish">みんなの箱に載せる</label></div><div class="finish-action"><span class="finish-hint" id="finish-hint">あと9枚で、あなたの箱ができあがり。</span><button class="finish-button" id="finish" disabled>箱をおひろめする<span>↗</span></button></div></div>
+</section>
+</main>
+<footer class="footer"><span class="footer-phrase">Good records. Better company.</span><div class="footer-brand"><div class="barcode" aria-hidden="true"></div>YOUR430 / HANDPICKED WITH LOVE.<br>PREVIEWS PROVIDED<br>COURTESY OF ITUNES.</div></footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../scripts/app.js"></script>
+</body>
+</html>

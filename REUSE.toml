@@ -1,0 +1,8 @@
+version = 1
+SPDX-PackageName = "your430"
+SPDX-PackageDownloadLocation = "https://github.com/hiraharu2001/your430"
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 hiraharu2001"
+SPDX-License-Identifier = "MIT"
